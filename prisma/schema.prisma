@@ -1,0 +1,259 @@
+generator client {
+  provider      = "prisma-client-js"
+  // native = dev machine, rhel = Vercel, musl = Alpine Docker image
+  binaryTargets = ["native", "rhel-openssl-3.0.x", "linux-musl-openssl-3.0.x"]
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Network {
+  MTN
+  AIRTEL
+  GLO
+  NINE_MOBILE
+  UNKNOWN
+}
+
+enum PrizeType {
+  CASH
+  AIRTIME
+  DATA
+}
+
+enum PrizeSource {
+  GAME
+  LUCKY
+}
+
+enum PrizeStatus {
+  UNCLAIMED
+  PROCESSING
+  PAID
+  CREDITED
+  FAILED
+  EXPIRED
+}
+
+enum ClaimChannel {
+  CALL
+  WEB
+  ADMIN
+}
+
+enum AdminRole {
+  SUPER
+  OPERATIONS
+  FINANCE
+  SUPPORT
+}
+
+/// One row per phone number that has ever called.
+model Caller {
+  phone       String    @id // +234XXXXXXXXXX
+  network     Network   @default(UNKNOWN)
+  blacklisted Boolean   @default(false)
+  blacklistReason String?
+  blacklistedAt DateTime?
+  createdAt   DateTime  @default(now())
+  lastCallAt  DateTime?
+
+  calls  Call[]
+  plays  Play[]
+  prizes Prize[]
+}
+
+model Call {
+  id            String    @id @default(cuid())
+  /// "intervas" | "simulator"
+  provider      String
+  externalId    String?
+  phone         String
+  network       Network   @default(UNKNOWN)
+  startedAt     DateTime  @default(now())
+  endedAt       DateTime?
+  durationSec   Int?
+  billedMinutes Int?
+  /// Position in today's inbound count (for lucky-caller milestones).
+  dayCount      Int?
+  /// IVR state machine snapshot.
+  state         Json
+  /// Ordered log of what was said and pressed (for support and the simulator).
+  transcript    Json      @default("[]")
+  endReason     String?
+  caller        Caller    @relation(fields: [phone], references: [phone])
+  plays         Play[]
+
+  @@unique([provider, externalId])
+  @@index([startedAt])
+  @@index([phone, startedAt])
+}
+
+/// A sealed per-minute draw. The hash is published before the minute starts;
+/// number + secret are revealed after it ends.
+model Draw {
+  minute     DateTime @id // start of the minute (UTC)
+  number     Int
+  secret     String
+  hash       String
+  createdAt  DateTime @default(now())
+
+  plays Play[]
+}
+
+model Play {
+  id         String   @id @default(cuid())
+  callId     String
+  phone      String
+  /// 3, 4 or 5
+  game       Int
+  picks      Int[]
+  drawMinute DateTime
+  won        Boolean
+  sandbox    Boolean  @default(false)
+  createdAt  DateTime @default(now())
+  call       Call     @relation(fields: [callId], references: [id])
+  caller     Caller   @relation(fields: [phone], references: [phone])
+  draw       Draw     @relation(fields: [drawMinute], references: [minute])
+  prize      Prize?
+
+  @@index([createdAt])
+  @@index([drawMinute])
+}
+
+model Prize {
+  id            String       @id @default(cuid())
+  /// Human reference read out and shown on receipts, e.g. CW-7F3K-91.
+  ref           String       @unique
+  phone         String
+  type          PrizeType
+  source        PrizeSource  @default(GAME)
+  amountKobo    Int
+  /// Data prizes: the bundle sent, e.g. "1 GB · 30 days".
+  dataBundle    String?
+  network       Network      @default(UNKNOWN)
+  status        PrizeStatus  @default(UNCLAIMED)
+  playId        String?      @unique
+  luckyMilestone Int?
+  wonAt         DateTime     @default(now())
+  expiresAt     DateTime
+  claimedVia    ClaimChannel?
+  bankCode      String?
+  bankName      String?
+  /// Masked for display; the full number lives only in payout attempts' provider payloads.
+  accountMasked String?
+  accountName   String?
+  /// Full account number, AES-256-GCM encrypted (needed to retry failed payouts).
+  accountEnc    String?
+  sandbox       Boolean      @default(false)
+  settledAt     DateTime?
+  attempts      Int          @default(0)
+  nextRetryAt   DateTime?
+  lastError     String?
+  caller        Caller       @relation(fields: [phone], references: [phone])
+  play          Play?        @relation(fields: [playId], references: [id])
+  payouts       PayoutAttempt[]
+
+  @@index([phone, status])
+  @@index([status, expiresAt])
+  @@index([wonAt])
+}
+
+model PayoutAttempt {
+  id         String   @id @default(cuid())
+  prizeId    String
+  kind       String   // transfer | airtime | data | lookup
+  reference  String   @unique
+  ok         Boolean
+  response   Json?
+  error      String?
+  createdAt  DateTime @default(now())
+  prize      Prize    @relation(fields: [prizeId], references: [id])
+
+  @@index([prizeId])
+}
+
+/// Daily inbound call counter (Lagos day) for lucky-caller milestones.
+model DayCounter {
+  day   String @id // YYYY-MM-DD (Lagos)
+  count Int    @default(0)
+}
+
+model LuckyAward {
+  id        String   @id @default(cuid())
+  day       String
+  milestone Int
+  phone     String
+  prizeId   String?
+  createdAt DateTime @default(now())
+
+  @@unique([day, milestone])
+  @@index([day, phone])
+}
+
+/// Admin-editable configuration as JSON documents (game, pool, tiers, banks, bundles, prompts…).
+model Setting {
+  key       String   @id
+  value     Json
+  updatedAt DateTime @updatedAt
+  updatedBy String?
+}
+
+model Admin {
+  id           String    @id @default(cuid())
+  email        String    @unique
+  name         String
+  passwordHash String
+  role         AdminRole
+  active       Boolean   @default(true)
+  createdAt    DateTime  @default(now())
+  lastLoginAt  DateTime?
+  audits       AuditLog[]
+}
+
+model AuditLog {
+  id        String   @id @default(cuid())
+  adminId   String?
+  action    String
+  target    String?
+  details   Json?
+  createdAt DateTime @default(now())
+  admin     Admin?   @relation(fields: [adminId], references: [id])
+
+  @@index([createdAt])
+}
+
+model OtpCode {
+  id        String   @id @default(cuid())
+  phone     String
+  codeHash  String
+  attempts  Int      @default(0)
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  @@index([phone, createdAt])
+}
+
+model FraudFlag {
+  id         String    @id @default(cuid())
+  kind       String    // dialler | shared_account | other
+  subject    String    // phone or masked account
+  details    String
+  status     String    @default("open") // open | dismissed | actioned
+  createdAt  DateTime  @default(now())
+  resolvedAt DateTime?
+  resolvedBy String?
+
+  @@index([status, createdAt])
+}
+
+model ContactMessage {
+  id        String   @id @default(cuid())
+  name      String
+  phone     String
+  message   String
+  handled   Boolean  @default(false)
+  createdAt DateTime @default(now())
+}
