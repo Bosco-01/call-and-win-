@@ -72,7 +72,7 @@ curl -fsS "https://<site>/api/cron/tick?key=$CRON_SECRET"
 
 Nomba only accepts calls from allow-listed server IPs, so give them the server's outbound IP.
 
-**Vercel** also works: `npm run build` uses the default output when `VERCEL` is set. Use a Vercel Cron with `Authorization: Bearer $CRON_SECRET`.
+**Vercel** also works. Connect a Postgres database first (Storage → Neon, or set `DATABASE_URL`) and add the variables from `.env.example`, including `SEED_ADMIN_EMAIL`/`SEED_ADMIN_PASSWORD`. Vercel runs `npm run vercel-build`, which applies migrations, creates the first admin and builds; it stops with a clear message if no database is connected. For the every-minute job, use a Vercel Cron on the Pro plan (Hobby allows only daily) with `Authorization: Bearer $CRON_SECRET`, or any external cron that calls the URL above.
 
 ## Before launch
 

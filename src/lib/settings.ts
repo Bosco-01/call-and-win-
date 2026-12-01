@@ -71,7 +71,14 @@ let cache: { at: number; value: Settings } | null = null;
 
 export async function getSettings(): Promise<Settings> {
   if (cache && Date.now() - cache.at < 5_000) return cache.value;
-  const rows = await prisma.setting.findMany();
+  let rows: { key: string; value: unknown }[] = [];
+  try {
+    rows = await prisma.setting.findMany();
+  } catch (e) {
+    // Database unreachable: run on defaults rather than taking the whole site down.
+    console.error("[settings] using defaults —", (e as Error).message);
+    return structuredClone(DEFAULT_SETTINGS);
+  }
   const merged = structuredClone(DEFAULT_SETTINGS) as Record<string, unknown>;
   for (const r of rows) {
     const base = merged[r.key];
