@@ -6,7 +6,7 @@ import { getSettings, naira } from "./settings";
  * legal/brand facts rather than game tuning. Placeholders stay visible until set.
  */
 export function siteInfo() {
-  const dial = process.env.DIAL_NUMBER ?? "07001347777";
+  const dial = process.env.DIAL_NUMBER ?? "20 2020";
   return {
     dial,
     tel: `tel:${dial.replace(/[^\d+*#]/g, "")}`,
