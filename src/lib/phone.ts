@@ -16,7 +16,7 @@ export function maskPhone(phone: string): string {
   return `${local.slice(0, 4)} ••• ${local.slice(-4)}`;
 }
 
-/** Local form, e.g. 07001347777(what gateways usually want). */
+/** Local form, e.g. 0803 456 4412(what gateways usually want). */
 export function localPhone(phone: string): string {
   return "0" + phone.replace(/^\+234/, "");
 }

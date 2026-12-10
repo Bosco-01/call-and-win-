@@ -24,7 +24,7 @@ export function ContactForm() {
   return (
     <form className="lh-card" style={{ padding: "clamp(20px,3vw,30px)", display: "flex", flexDirection: "column", gap: 14 }} onSubmit={submit}>
       <label className="lh-field">Your name<input className="w-in" name="name" placeholder="Full name" required autoComplete="name" /></label>
-      <label className="lh-field">Phone you called from<input className="w-in" name="phone" type="tel" placeholder="07001347777" required autoComplete="tel" /></label>
+      <label className="lh-field">Phone you called from<input className="w-in" name="phone" type="tel" placeholder="0803 456 4412" required autoComplete="tel" /></label>
       <label className="lh-field">What happened?<textarea className="w-in" name="message" rows={4} placeholder="Tell us about your call or claim" required /></label>
       {msg && <div className={msg.ok ? "okmsg" : "err"} role="status">{msg.text}</div>}
       <button className="lh-btn" style={{ alignSelf: "flex-start" }} disabled={busy}>{busy ? "Sending…" : "Send message"}</button>
