@@ -141,7 +141,7 @@ export function SimulatorClient() {
                 <button type="button" className="lh-btn" style={{ background: "#FF6B6B" }} onClick={() => send("end")} disabled={busy}>Hang up</button>
               </>
             ) : (
-              <button type="button" className="lh-btn lh-btn-glow" style={{ gridColumn: "1 / -1" }} onClick={dial} disabled={busy}>Call 20 2020</button>
+              <button type="button" className="lh-btn lh-btn-glow" style={{ gridColumn: "1 / -1" }} onClick={dial} disabled={busy}>Call 07001347777</button>
             )}
           </div>
           <p className="lh-muted" style={{ fontSize: 11, margin: 0 }}>Your keyboard works too: digits, Enter for #, Backspace to delete.</p>
