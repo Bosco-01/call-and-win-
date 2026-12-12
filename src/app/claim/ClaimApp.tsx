@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
+import { Logo } from "@/components/stage";
 
 type Prize = {
   id: string;
@@ -27,7 +28,7 @@ type Screen = "loading" | "number" | "code" | "prizes" | "nothing" | "bank" | "p
 
 const naira = (k: number) => "₦" + Math.round(k / 100).toLocaleString("en-NG");
 const NET: Record<string, string> = { MTN: "MTN", AIRTEL: "Airtel", GLO: "Glo", NINE_MOBILE: "9mobile", UNKNOWN: "" };
-const BANK_COLORS = ["#1DCF9F", "#7B3FE4", "#0357EE", "#FF8A1F"];
+const BANK_COLORS = ["#1DCF9F", "#7B3FE4", "#0357EE", "#FF8F00"];
 const lagos = (iso: string, withDay = true) => {
   const d = new Date(iso);
   const day = new Date(d.getTime() + 3_600_000).toISOString().slice(0, 10) === new Date(Date.now() + 3_600_000).toISOString().slice(0, 10) ? "Today" : d.toLocaleDateString("en-NG", { day: "numeric", month: "short", timeZone: "Africa/Lagos" });
@@ -52,8 +53,8 @@ function Back({ onClick }: { onClick: () => void }) {
 function Top({ back, right }: { back?: () => void; right?: React.ReactNode }) {
   return (
     <div className="lh-top">
-      {back ? <Back onClick={back} /> : <Link href="/" className="lh-logo">Call <span className="lh-amp">&amp;</span> Win</Link>}
-      {back && <Link href="/" className="lh-logo">Call <span className="lh-amp">&amp;</span> Win</Link>}
+      {back ? <Back onClick={back} /> : <Link href="/" className="lh-logo" aria-label="Call and Win home"><Logo size={17} /></Link>}
+      {back && <Link href="/" className="lh-logo" aria-label="Call and Win home"><Logo size={17} /></Link>}
       {right ?? <div style={{ width: 44 }} />}
     </div>
   );
@@ -62,7 +63,7 @@ function Steps({ n }: { n: number }) {
   return <div className="lh-steps" aria-label={`Step ${n} of 4`}>{[1, 2, 3, 4].map((i) => <i key={i} className={i <= n ? "on" : undefined} />)}</div>;
 }
 function Tick({ color }: { color: string }) {
-  return <svg width="44" height="44" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill={color} /><path className="c-tick" d="m7 12.5 3.2 3.2L17 9" fill="none" stroke="#160A24" strokeWidth="2.4" strokeLinecap="round" /></svg>;
+  return <svg width="44" height="44" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill={color} /><path className="c-tick" d="m7 12.5 3.2 3.2L17 9" fill="none" stroke="#110726" strokeWidth="2.4" strokeLinecap="round" /></svg>;
 }
 
 export function ClaimApp({ dial, tel }: { dial: string; tel: string }) {
@@ -223,7 +224,7 @@ export function ClaimApp({ dial, tel }: { dial: string; tel: string }) {
 
       {screen === "loading" && (
         <div style={{ margin: "auto", display: "flex", flexDirection: "column", alignItems: "center", gap: 14 }} aria-busy="true">
-          <svg className="lh-spin" width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="26" fill="none" stroke="#2A1238" strokeWidth="5" /><circle cx="32" cy="32" r="26" fill="none" stroke="#FF2E88" strokeWidth="5" strokeLinecap="round" strokeDasharray="50 200" /></svg>
+          <svg className="lh-spin" width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="26" fill="none" stroke="#261150" strokeWidth="5" /><circle cx="32" cy="32" r="26" fill="none" stroke="#FF4D1F" strokeWidth="5" strokeLinecap="round" strokeDasharray="50 200" /></svg>
           <span className="lh-muted" style={{ fontSize: 13 }}>Opening your prizes…</span>
         </div>
       )}
@@ -235,23 +236,23 @@ export function ClaimApp({ dial, tel }: { dial: string; tel: string }) {
           <div className="lh-rise" style={{ display: "flex", flexDirection: "column", gap: 10, marginTop: 8 }}>
             <div className="lh-eyebrow">Claim a prize</div>
             <h1 className="lh-d" style={{ fontSize: 32, fontWeight: 900, lineHeight: 1.05 }}>Which number did you call from?</h1>
-            <p style={{ fontSize: 14, color: "#DCCBE6", lineHeight: 1.5 }}>Your prizes are tied to the line you played on. We&apos;ll text it a 6-digit code to check it&apos;s you.</p>
+            <p style={{ fontSize: 14, color: "#DCD3F2", lineHeight: 1.5 }}>Your prizes are tied to the line you played on. We&apos;ll text it a 6-digit code to check it&apos;s you.</p>
           </div>
           <label className="lh-field" style={{ marginTop: 6 }}>
             Phone number
             <div style={{ display: "flex", gap: 8 }}>
-              <span style={{ minHeight: 56, padding: "0 14px", borderRadius: 16, background: "#1F0D33", border: "1.5px solid #4A2A60", display: "flex", alignItems: "center", gap: 8, fontWeight: 800, fontSize: 15 }}><span style={{ fontSize: 10, letterSpacing: ".1em", color: "#BFA6CF" }}>NG</span>+234</span>
+              <span style={{ minHeight: 56, padding: "0 14px", borderRadius: 16, background: "#1A0B3A", border: "1.5px solid #3F2478", display: "flex", alignItems: "center", gap: 8, fontWeight: 800, fontSize: 15 }}><span style={{ fontSize: 10, letterSpacing: ".1em", color: "#B5A8D9" }}>NG</span>+234</span>
               <input className="lh-input" type="tel" inputMode="tel" autoComplete="tel-national" placeholder="803 456 4412" value={phone} onChange={(e) => setPhone(e.target.value)} autoFocus required style={{ flex: 1, minWidth: 0 }} />
             </div>
           </label>
           {err && <div className="err shake" role="alert">{err}</div>}
           <div className="lh-card" style={{ padding: "14px 16px", display: "flex", gap: 12, alignItems: "flex-start" }}>
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFD166" strokeWidth="2" strokeLinecap="round" aria-hidden="true" style={{ flex: "0 0 auto", marginTop: 1 }}><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg>
-            <div style={{ fontSize: 13, color: "#DCCBE6", lineHeight: 1.5 }}><b style={{ color: "#FFF4EA" }}>Prizes wait {hours} hours.</b> Anything you won but couldn&apos;t finish claiming on the call is here until then.</div>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFC21A" strokeWidth="2" strokeLinecap="round" aria-hidden="true" style={{ flex: "0 0 auto", marginTop: 1 }}><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg>
+            <div style={{ fontSize: 13, color: "#DCD3F2", lineHeight: 1.5 }}><b style={{ color: "#FBF8FF" }}>Prizes wait {hours} hours.</b> Anything you won but couldn&apos;t finish claiming on the call is here until then.</div>
           </div>
           <div style={{ marginTop: "auto", display: "flex", flexDirection: "column", gap: 12 }}>
             <button className="lh-btn lh-btn-glow lh-btn-block" disabled={busy || phone.replace(/\D/g, "").length < 10}>{busy ? "Sending…" : "Send my code"}</button>
-            <p style={{ textAlign: "center", fontSize: 12, color: "#BFA6CF" }}>This code is the only SMS we&apos;ll ever send you.</p>
+            <p style={{ textAlign: "center", fontSize: 12, color: "#B5A8D9" }}>This code is the only SMS we&apos;ll ever send you.</p>
           </div>
         </form>
       )}
@@ -263,9 +264,9 @@ export function ClaimApp({ dial, tel }: { dial: string; tel: string }) {
           <div className="lh-rise" style={{ display: "flex", flexDirection: "column", gap: 10, marginTop: 8 }}>
             <div className="lh-eyebrow">Check it&apos;s you</div>
             <h1 className="lh-d" style={{ fontSize: 32, fontWeight: 900, lineHeight: 1.05 }}>Enter the 6-digit code</h1>
-            <p style={{ fontSize: 14, color: "#DCCBE6", lineHeight: 1.5 }}>
-              Sent by SMS to <b style={{ color: "#FFF4EA" }}>{masked}</b>.{" "}
-              <button type="button" onClick={() => setScreen("number")} style={{ background: "none", border: 0, padding: 0, color: "#FFD166", fontWeight: 700 }}>Change number</button>
+            <p style={{ fontSize: 14, color: "#DCD3F2", lineHeight: 1.5 }}>
+              Sent by SMS to <b style={{ color: "#FBF8FF" }}>{masked}</b>.{" "}
+              <button type="button" onClick={() => setScreen("number")} style={{ background: "none", border: 0, padding: 0, color: "#FFC21A", fontWeight: 700 }}>Change number</button>
             </p>
           </div>
           <div role="group" aria-label="6-digit code" className={`otp${err ? " shake" : ""}`} style={{ marginTop: 6 }}>
@@ -287,14 +288,14 @@ export function ClaimApp({ dial, tel }: { dial: string; tel: string }) {
           </div>
           {err && <div className="err" role="alert">{err}</div>}
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", fontSize: 13 }}>
-            <span style={{ color: "#BFA6CF" }}>Didn&apos;t get it?</span>
+            <span style={{ color: "#B5A8D9" }}>Didn&apos;t get it?</span>
             {wait > 0 ? (
-              <span style={{ color: "#BFA6CF" }}>Send again in <b className="lh-d" style={{ color: "#FFF4EA" }}>0:{String(wait).padStart(2, "0")}</b></span>
+              <span style={{ color: "#B5A8D9" }}>Send again in <b className="lh-d" style={{ color: "#FBF8FF" }}>0:{String(wait).padStart(2, "0")}</b></span>
             ) : (
-              <button type="button" onClick={() => sendCode()} disabled={busy} style={{ background: "none", border: 0, padding: 0, color: "#FFD166", fontWeight: 800 }}>Send a new code</button>
+              <button type="button" onClick={() => sendCode()} disabled={busy} style={{ background: "none", border: 0, padding: 0, color: "#FFC21A", fontWeight: 800 }}>Send a new code</button>
             )}
           </div>
-          <div className="lh-card" style={{ padding: "14px 16px", fontSize: 13, color: "#DCCBE6", lineHeight: 1.5 }}>We never ask for your code on the phone or WhatsApp. Only type it here.</div>
+          <div className="lh-card" style={{ padding: "14px 16px", fontSize: 13, color: "#DCD3F2", lineHeight: 1.5 }}>We never ask for your code on the phone or WhatsApp. Only type it here.</div>
           <div style={{ marginTop: "auto" }}>
             <button type="button" className="lh-btn lh-btn-glow lh-btn-block" disabled={busy || code.some((d) => !d)} onClick={() => verify()}>{busy ? "Checking…" : "Verify & see my prizes"}</button>
           </div>
@@ -319,18 +320,18 @@ export function ClaimApp({ dial, tel }: { dial: string; tel: string }) {
               const total = hours * 3_600_000;
               const leftMs = new Date(p.expiresAt).getTime() - Date.now();
               const leftH = Math.max(0, Math.floor(leftMs / 3_600_000));
-              const color = p.type === "CASH" ? "#FFD166" : p.type === "AIRTIME" ? "#FF8A1F" : "#FF2E88";
+              const color = p.type === "CASH" ? "#FFC21A" : p.type === "AIRTIME" ? "#FF8F00" : "#FF4D1F";
               if (i === 0 && p.type === "CASH") {
                 return (
-                  <div key={p.id} className="lh-card c-in" style={{ padding: 16, display: "flex", alignItems: "center", gap: 14, background: "linear-gradient(135deg,#3A1450,#22103A)", borderColor: "#5A2D3A" }}>
+                  <div key={p.id} className="lh-card c-in" style={{ padding: 16, display: "flex", alignItems: "center", gap: 14, background: "linear-gradient(135deg,#33176B,#1D0C42)", borderColor: "#3B2366" }}>
                     <div style={{ position: "relative", width: 58, height: 58, flex: "0 0 auto" }}>
-                      <svg width="58" height="58" viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="26" fill="none" stroke="#2A1238" strokeWidth="5" /><circle cx="30" cy="30" r="26" fill="none" stroke="url(#lhr)" strokeWidth="5" strokeLinecap="round" strokeDasharray="163" strokeDashoffset={163 - 163 * Math.max(0, Math.min(1, leftMs / total))} transform="rotate(-90 30 30)" /><defs><linearGradient id="lhr"><stop offset="0" stopColor="#FF2E88" /><stop offset="1" stopColor="#FFD166" /></linearGradient></defs></svg>
-                      <div style={{ position: "absolute", inset: 0, display: "grid", placeItems: "center", fontSize: 10, fontWeight: 800, lineHeight: 1.1, textAlign: "center" }}>{leftH > 0 ? `${leftH}h` : `${Math.max(1, Math.floor(leftMs / 60_000))}m`}<br /><span style={{ color: "#BFA6CF", fontWeight: 600 }}>left</span></div>
+                      <svg width="58" height="58" viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="26" fill="none" stroke="#261150" strokeWidth="5" /><circle cx="30" cy="30" r="26" fill="none" stroke="url(#lhr)" strokeWidth="5" strokeLinecap="round" strokeDasharray="163" strokeDashoffset={163 - 163 * Math.max(0, Math.min(1, leftMs / total))} transform="rotate(-90 30 30)" /><defs><linearGradient id="lhr"><stop offset="0" stopColor="#FF4D1F" /><stop offset="1" stopColor="#FFC21A" /></linearGradient></defs></svg>
+                      <div style={{ position: "absolute", inset: 0, display: "grid", placeItems: "center", fontSize: 10, fontWeight: 800, lineHeight: 1.1, textAlign: "center" }}>{leftH > 0 ? `${leftH}h` : `${Math.max(1, Math.floor(leftMs / 60_000))}m`}<br /><span style={{ color: "#B5A8D9", fontWeight: 600 }}>left</span></div>
                     </div>
                     <div style={{ flex: 1, minWidth: 0 }}>
                       <div style={{ fontSize: 10, letterSpacing: ".16em", fontWeight: 800, color }}>CASH · {origin(p)}</div>
                       <div className="lh-d" style={{ fontSize: 28, fontWeight: 900, lineHeight: 1.1 }}>{naira(p.amountKobo)}</div>
-                      <div style={{ fontSize: 11, color: "#BFA6CF" }}>{lagos(p.wonAt)}{p.picks.length ? ` · ${p.picks.join(" · ")}` : ""}{p.status === "FAILED" ? " · last transfer failed" : ""}</div>
+                      <div style={{ fontSize: 11, color: "#B5A8D9" }}>{lagos(p.wonAt)}{p.picks.length ? ` · ${p.picks.join(" · ")}` : ""}{p.status === "FAILED" ? " · last transfer failed" : ""}</div>
                     </div>
                   </div>
                 );
@@ -345,14 +346,14 @@ export function ClaimApp({ dial, tel }: { dial: string; tel: string }) {
                   <div style={{ flex: 1 }}>
                     <div style={{ fontSize: 10, letterSpacing: ".16em", fontWeight: 800, color }}>{p.type} · {origin(p)}</div>
                     <div style={{ fontWeight: 800, fontSize: 17 }}>{prizeText(p)}{p.type === "AIRTIME" ? " airtime" : ""}</div>
-                    <div style={{ fontSize: 11, color: "#BFA6CF" }}>Expires {lagos(p.expiresAt, false)}{p.status === "FAILED" ? " · retrying" : ""}</div>
+                    <div style={{ fontSize: 11, color: "#B5A8D9" }}>Expires {lagos(p.expiresAt, false)}{p.status === "FAILED" ? " · retrying" : ""}</div>
                   </div>
                 </div>
               );
             })}
             {list.recent.filter((p) => p.status === "EXPIRED").slice(0, 2).map((p) => (
-              <div key={p.id} style={{ borderRadius: 20, border: "1px dashed #4A2A60", padding: "12px 16px", display: "flex", alignItems: "center", justifyContent: "space-between", opacity: 0.6 }}>
-                <div><div style={{ fontSize: 10, letterSpacing: ".16em", fontWeight: 800, color: "#BFA6CF" }}>{p.type} · EXPIRED</div><div style={{ fontWeight: 700, fontSize: 15, textDecoration: "line-through" }}>{prizeText(p)}</div></div>
+              <div key={p.id} style={{ borderRadius: 20, border: "1px dashed #3F2478", padding: "12px 16px", display: "flex", alignItems: "center", justifyContent: "space-between", opacity: 0.6 }}>
+                <div><div style={{ fontSize: 10, letterSpacing: ".16em", fontWeight: 800, color: "#B5A8D9" }}>{p.type} · EXPIRED</div><div style={{ fontWeight: 700, fontSize: 15, textDecoration: "line-through" }}>{prizeText(p)}</div></div>
                 <span className="lh-chip">Over {hours} hours</span>
               </div>
             ))}
@@ -368,10 +369,10 @@ export function ClaimApp({ dial, tel }: { dial: string; tel: string }) {
         <>
           <div className="c-spot" />
           <Top right={<button type="button" className="lh-chip" onClick={signOut} style={{ border: 0 }}>{masked} · Sign out</button>} />
-          <div style={{ margin: "120px auto 0", width: 170, height: 46, borderRadius: "50%", background: "radial-gradient(ellipse,#3A1450,#1F0D33 70%)", border: "1px solid #4A2A60", boxShadow: "0 0 50px rgba(255,209,102,.15)" }} />
+          <div style={{ margin: "120px auto 0", width: 170, height: 46, borderRadius: "50%", background: "radial-gradient(ellipse,#33176B,#1A0B3A 70%)", border: "1px solid #3F2478", boxShadow: "0 0 50px rgba(255, 194, 26,.15)" }} />
           <div style={{ textAlign: "center", display: "flex", flexDirection: "column", gap: 10, marginTop: 10 }} className="lh-rise">
             <h1 className="lh-d" style={{ fontSize: 26, fontWeight: 900, lineHeight: 1.1 }}>No prizes waiting<br />on this number</h1>
-            <p style={{ fontSize: 14, color: "#DCCBE6", lineHeight: 1.5 }}>Prizes stay here for {hours} hours after a win. Anything older has expired, and anything you claimed on the call is already paid.</p>
+            <p style={{ fontSize: 14, color: "#DCD3F2", lineHeight: 1.5 }}>Prizes stay here for {hours} hours after a win. Anything older has expired, and anything you claimed on the call is already paid.</p>
           </div>
           {list.recent.length > 0 && (
             <div className="lh-card" style={{ padding: "14px 16px", display: "flex", flexDirection: "column", gap: 10, fontSize: 13 }}>
@@ -429,13 +430,13 @@ export function ClaimApp({ dial, tel }: { dial: string; tel: string }) {
           {found && (
             <div className="lh-card c-in" style={{ padding: "14px 16px", display: "flex", flexDirection: "column", gap: 8, borderColor: "rgba(94,230,168,.4)", background: "rgba(94,230,168,.06)" }} role="status">
               <div style={{ display: "flex", alignItems: "center", gap: 10, fontWeight: 800, color: "#5EE6A8", fontSize: 14 }}>
-                <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#5EE6A8" /><path d="m7 12.5 3.2 3.2L17 9" fill="none" stroke="#160A24" strokeWidth="2.6" strokeLinecap="round" /></svg>
+                <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#5EE6A8" /><path d="m7 12.5 3.2 3.2L17 9" fill="none" stroke="#110726" strokeWidth="2.6" strokeLinecap="round" /></svg>
                 {found.accountName.toUpperCase()}
               </div>
-              <div style={{ fontSize: 12, color: "#DCCBE6", lineHeight: 1.5 }}>That&apos;s the name {found.bankName} has for this account. Only pay if it&apos;s yours.</div>
+              <div style={{ fontSize: 12, color: "#DCD3F2", lineHeight: 1.5 }}>That&apos;s the name {found.bankName} has for this account. Only pay if it&apos;s yours.</div>
             </div>
           )}
-          {cash.length > 1 && <div style={{ fontSize: 12, color: "#BFA6CF", lineHeight: 1.5 }}>All {cash.length} cash prizes go to this same account.</div>}
+          {cash.length > 1 && <div style={{ fontSize: 12, color: "#B5A8D9", lineHeight: 1.5 }}>All {cash.length} cash prizes go to this same account.</div>}
           <div style={{ marginTop: "auto", display: "flex", flexDirection: "column", gap: 10 }}>
             <button type="button" className="lh-btn lh-btn-glow lh-btn-block" disabled={!found} onClick={pay}>Yes, pay this account</button>
             {found && <button type="button" className="lh-btn lh-btn-ghost lh-btn-block" onClick={() => { setFound(null); setAccount(""); }}>That&apos;s not my name</button>}
@@ -447,14 +448,14 @@ export function ClaimApp({ dial, tel }: { dial: string; tel: string }) {
         <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 22, flex: 1 }} aria-live="polite">
           <div className="lh-spot" style={{ left: -80 }} />
           <div className="lh-spot r" style={{ right: -80 }} />
-          <div className="lh-top" style={{ width: "100%" }}><span className="lh-logo">Call <span className="lh-amp">&amp;</span> Win</span><span className="lh-chip gold">Paying</span></div>
+          <div className="lh-top" style={{ width: "100%" }}><span className="lh-logo"><Logo size={17} /></span><span className="lh-chip gold">Paying</span></div>
           <div style={{ position: "relative", width: 200, height: 200, marginTop: 30, display: "grid", placeItems: "center" }}>
-            <div className="lh-ring" style={{ position: "absolute", inset: 0, borderRadius: "50%", border: "1.5px solid #FF2E88" }} />
-            <div className="lh-ring r2" style={{ position: "absolute", inset: 0, borderRadius: "50%", border: "1.5px solid #FFD166" }} />
-            <svg className="lh-spin" width="170" height="170" viewBox="0 0 170 170" aria-hidden="true" style={{ position: "absolute", animationDuration: "1.4s" }}><defs><linearGradient id="l6g" x1="0" x2="1"><stop offset="0" stopColor="#FF2E88" /><stop offset="1" stopColor="#FFD166" /></linearGradient></defs><circle cx="85" cy="85" r="78" fill="none" stroke="#2A1238" strokeWidth="6" /><circle cx="85" cy="85" r="78" fill="none" stroke="url(#l6g)" strokeWidth="6" strokeLinecap="round" strokeDasharray="140 360" /></svg>
-            <div style={{ width: 120, height: 120, borderRadius: "50%", background: "#1F0D33", border: "1px solid #4A2A60", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center" }}>
+            <div className="lh-ring" style={{ position: "absolute", inset: 0, borderRadius: "50%", border: "1.5px solid #FF4D1F" }} />
+            <div className="lh-ring r2" style={{ position: "absolute", inset: 0, borderRadius: "50%", border: "1.5px solid #FFC21A" }} />
+            <svg className="lh-spin" width="170" height="170" viewBox="0 0 170 170" aria-hidden="true" style={{ position: "absolute", animationDuration: "1.4s" }}><defs><linearGradient id="l6g" x1="0" x2="1"><stop offset="0" stopColor="#FF4D1F" /><stop offset="1" stopColor="#FFC21A" /></linearGradient></defs><circle cx="85" cy="85" r="78" fill="none" stroke="#261150" strokeWidth="6" /><circle cx="85" cy="85" r="78" fill="none" stroke="url(#l6g)" strokeWidth="6" strokeLinecap="round" strokeDasharray="140 360" /></svg>
+            <div style={{ width: 120, height: 120, borderRadius: "50%", background: "#1A0B3A", border: "1px solid #3F2478", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center" }}>
               <div className="lh-d" style={{ fontSize: 22, fontWeight: 900 }}><span className="lh-grad">{naira(cashTotal)}</span></div>
-              <div style={{ fontSize: 11, color: "#BFA6CF" }}>to {found.bankName} ••{account.slice(-2)}</div>
+              <div style={{ fontSize: 11, color: "#B5A8D9" }}>to {found.bankName} ••{account.slice(-2)}</div>
             </div>
           </div>
           <h1 className="lh-d" style={{ fontSize: 24, fontWeight: 900, textAlign: "center", lineHeight: 1.15 }}>Sending your money…</h1>
@@ -464,30 +465,30 @@ export function ClaimApp({ dial, tel }: { dial: string; tel: string }) {
                 <span className="c-dot">{payStep > i ? "✓" : i + 1}</span><span style={{ fontWeight: 700 }}>{label}</span>
               </div>
             ))}
-            <div style={{ height: 6, borderRadius: 6, background: "#2A1238", overflow: "hidden" }}><div className="c-fill" style={{ width: `${payStep * 33.3}%` }} /></div>
+            <div style={{ height: 6, borderRadius: 6, background: "#261150", overflow: "hidden" }}><div className="c-fill" style={{ width: `${payStep * 33.3}%` }} /></div>
           </div>
-          <p style={{ fontSize: 12, color: "#BFA6CF", textAlign: "center", lineHeight: 1.5 }}>If anything fails, your prize stays safe and claimable for {hours} hours — on this page or by calling back.</p>
+          <p style={{ fontSize: 12, color: "#B5A8D9", textAlign: "center", lineHeight: 1.5 }}>If anything fails, your prize stays safe and claimable for {hours} hours — on this page or by calling back.</p>
         </div>
       )}
 
       {screen === "paid" && paid && (
         <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 16, flex: 1 }}>
-          <div className="lh-glowbg" style={{ background: "radial-gradient(60% 35% at 50% 24%,rgba(255,46,136,.3),transparent 70%)" }} />
-          <div className="lh-top" style={{ width: "100%" }}><Link href="/" className="lh-logo">Call <span className="lh-amp">&amp;</span> Win</Link><span className="lh-chip ok">Paid</span></div>
+          <div className="lh-glowbg" style={{ background: "radial-gradient(60% 35% at 50% 24%,rgba(255, 77, 31,.3),transparent 70%)" }} />
+          <div className="lh-top" style={{ width: "100%" }}><Link href="/" className="lh-logo" aria-label="Call and Win home"><Logo size={17} /></Link><span className="lh-chip ok">Paid</span></div>
           <div style={{ position: "relative", width: 156, height: 156, marginTop: 6 }}>
-            <div className="lh-seal" style={{ position: "absolute", inset: 0, borderRadius: "50%", background: "conic-gradient(from 0deg,#FF2E88,#FF8A1F,#FFD166,#FF8A1F,#FF2E88)", display: "grid", placeItems: "center" }}>
-              <div style={{ width: 132, height: 132, borderRadius: "50%", background: "#160A24", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center" }}>
-                <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#FFD166" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg>
-                <div className="lh-d" style={{ fontSize: 13, fontWeight: 800, color: "#FFD166" }}>PAID</div>
+            <div className="lh-seal" style={{ position: "absolute", inset: 0, borderRadius: "50%", background: "conic-gradient(from 0deg,#FF4D1F,#FF8F00,#FFC21A,#FF8F00,#FF4D1F)", display: "grid", placeItems: "center" }}>
+              <div style={{ width: 132, height: 132, borderRadius: "50%", background: "#110726", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center" }}>
+                <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#FFC21A" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg>
+                <div className="lh-d" style={{ fontSize: 13, fontWeight: 800, color: "#FFC21A" }}>PAID</div>
               </div>
             </div>
-            {[["#FFD166", "-100px", "-80px", "200deg"], ["#FF2E88", "105px", "-70px", "-180deg"], ["#FF8A1F", "-90px", "90px", "140deg"], ["#FFF4EA", "95px", "85px", "260deg"], ["#FFD166", "0px", "-120px", "90deg"], ["#FF2E88", "-30px", "120px", "300deg"]].map(([c, x, y, r], i) => (
+            {[["#FFC21A", "-100px", "-80px", "200deg"], ["#FF4D1F", "105px", "-70px", "-180deg"], ["#FF8F00", "-90px", "90px", "140deg"], ["#FBF8FF", "95px", "85px", "260deg"], ["#FFC21A", "0px", "-120px", "90deg"], ["#FF4D1F", "-30px", "120px", "300deg"]].map(([c, x, y, r], i) => (
               <span key={i} className="lh-burst" style={{ left: 76, top: 76, background: c, ["--x" as string]: x, ["--y" as string]: y, ["--r" as string]: r } as React.CSSProperties} />
             ))}
           </div>
           <div style={{ textAlign: "center" }}>
             <div className="lh-d" style={{ fontSize: 42, fontWeight: 900, lineHeight: 1 }}><span className="lh-grad">{naira(paid.paidKobo)}</span></div>
-            <div style={{ fontSize: 14, color: "#DCCBE6", marginTop: 6 }}>is on its way to {paid.bankName} •••• {account.slice(-4)}</div>
+            <div style={{ fontSize: 14, color: "#DCD3F2", marginTop: 6 }}>is on its way to {paid.bankName} •••• {account.slice(-4)}</div>
           </div>
           <div className="lh-card" style={{ width: "100%", padding: "14px 16px", display: "flex", flexDirection: "column", gap: 9, fontSize: 13 }}>
             <div style={{ display: "flex", justifyContent: "space-between", gap: 10 }}><span className="lh-muted">Name checked</span><b>{paid.accountName}</b></div>
@@ -496,9 +497,9 @@ export function ClaimApp({ dial, tel }: { dial: string; tel: string }) {
             {paid.failed > 0 && <div className="err">{paid.failed} transfer{paid.failed > 1 ? "s" : ""} didn&apos;t go through — we&apos;ll retry automatically.</div>}
           </div>
           {list && list.claimable.some((p) => p.type !== "CASH") && (
-            <button type="button" onClick={() => setScreen("prizes")} className="lh-card" style={{ width: "100%", padding: "14px 16px", display: "flex", alignItems: "center", justifyContent: "space-between", background: "linear-gradient(90deg,#3A1450,#22103A)", borderColor: "#5A2D3A", color: "inherit", textAlign: "left" }}>
+            <button type="button" onClick={() => setScreen("prizes")} className="lh-card" style={{ width: "100%", padding: "14px 16px", display: "flex", alignItems: "center", justifyContent: "space-between", background: "linear-gradient(90deg,#33176B,#1D0C42)", borderColor: "#3B2366", color: "inherit", textAlign: "left" }}>
               <div><div className="lh-eyebrow" style={{ fontSize: 10 }}>Still waiting</div><div style={{ fontWeight: 800, marginTop: 4 }}>{list.claimable.filter((p) => p.type !== "CASH").map((p) => `${prizeText(p)}${p.type === "AIRTIME" ? " airtime" : ""}`).join(" + ")}</div></div>
-              <span style={{ fontWeight: 800, color: "#FFD166" }}>Credit →</span>
+              <span style={{ fontWeight: 800, color: "#FFC21A" }}>Credit →</span>
             </button>
           )}
           <div style={{ marginTop: "auto", width: "100%" }}><CallAgain /></div>
@@ -512,22 +513,22 @@ export function ClaimApp({ dial, tel }: { dial: string; tel: string }) {
           <div className="lh-rise" style={{ marginTop: 6 }}>
             <div className="lh-eyebrow">Done</div>
             <h1 className="lh-d" style={{ fontSize: 30, fontWeight: 900, lineHeight: 1.06, marginTop: 8 }}>Topped up on <span className="lh-grad">{masked}</span></h1>
-            {credited.some((p) => p.type === "DATA") && NET[credited[0].network] && <p style={{ fontSize: 14, color: "#DCCBE6", marginTop: 8 }}>We found your network ({NET[credited[0].network]}) and sent the matching bundle.</p>}
+            {credited.some((p) => p.type === "DATA") && NET[credited[0].network] && <p style={{ fontSize: 14, color: "#DCD3F2", marginTop: 8 }}>We found your network ({NET[credited[0].network]}) and sent the matching bundle.</p>}
           </div>
           {credited.map((p, i) => {
-            const color = p.type === "AIRTIME" ? "#FF8A1F" : "#FF2E88";
+            const color = p.type === "AIRTIME" ? "#FF8F00" : "#FF4D1F";
             return (
               <div key={p.id} className={`lh-card c-in${i ? " b" : ""}`} style={{ padding: 18, display: "flex", alignItems: "center", gap: 14 }}>
                 <Tick color={color} />
                 <div style={{ flex: 1 }}>
                   <div style={{ fontSize: 10, letterSpacing: ".16em", fontWeight: 800, color }}>{p.type} CREDITED</div>
                   <div className="lh-d" style={{ fontSize: 26, fontWeight: 900 }}>{p.type === "DATA" ? (p.dataBundle ?? "Data").split(" · ")[0] : naira(p.amountKobo)}</div>
-                  <div style={{ fontSize: 11, color: "#BFA6CF" }}>{p.type === "DATA" && p.dataBundle?.includes(" · ") ? `${NET[p.network]} · valid ${p.dataBundle.split(" · ")[1]} · ` : ""}ref {p.ref}</div>
+                  <div style={{ fontSize: 11, color: "#B5A8D9" }}>{p.type === "DATA" && p.dataBundle?.includes(" · ") ? `${NET[p.network]} · valid ${p.dataBundle.split(" · ")[1]} · ` : ""}ref {p.ref}</div>
                 </div>
               </div>
             );
           })}
-          <div className="lh-card" style={{ padding: "14px 16px", fontSize: 13, color: "#DCCBE6", lineHeight: 1.5 }}>If a top-up ever fails, we retry automatically and keep the prize in your list until it lands.</div>
+          <div className="lh-card" style={{ padding: "14px 16px", fontSize: 13, color: "#DCD3F2", lineHeight: 1.5 }}>If a top-up ever fails, we retry automatically and keep the prize in your list until it lands.</div>
           <div style={{ marginTop: "auto", display: "flex", flexDirection: "column", gap: 10 }}>
             <CallAgain label="Play again" />
             <button type="button" className="lh-btn lh-btn-ghost lh-btn-block" onClick={() => void load()}>Back to my prizes</button>

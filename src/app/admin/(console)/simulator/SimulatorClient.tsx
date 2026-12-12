@@ -96,7 +96,7 @@ export function SimulatorClient() {
           <h1 className="lh-d" style={{ fontSize: 30, fontWeight: 900, marginTop: 6 }}>Call simulator</h1>
           <p className="lh-muted" style={{ marginTop: 6, maxWidth: 620, fontSize: 14 }}>
             Runs the real call script and game engine. Sandbox only: no money moves, nothing counts in live stats.
-            Sandbox prizes show under <Link href="/admin/prizes?sandbox=1" style={{ color: "#FFD166" }}>Prizes → sandbox</Link>.
+            Sandbox prizes show under <Link href="/admin/prizes?sandbox=1" style={{ color: "#FFC21A" }}>Prizes → sandbox</Link>.
           </p>
         </div>
       </div>
@@ -118,7 +118,7 @@ export function SimulatorClient() {
           </div>
           <p className="lh-muted" style={{ fontSize: 12, margin: 0 }}>Pick {drawNumber} to win. Test accounts: ending 0000 fails the name check, ending 9999 fails the transfer.</p>
 
-          <div style={{ borderRadius: 18, background: "#0E0618", border: "1px solid #2A1238", padding: "14px 16px", minHeight: 76, display: "flex", flexDirection: "column", justifyContent: "center", gap: 4 }} aria-live="polite">
+          <div style={{ borderRadius: 18, background: "#0B0420", border: "1px solid #261150", padding: "14px 16px", minHeight: 76, display: "flex", flexDirection: "column", justifyContent: "center", gap: 4 }} aria-live="polite">
             <div style={{ display: "flex", justifyContent: "space-between", fontSize: 12 }}>
               <span className={live ? "lh-live" : "lh-muted"}>{live ? "On call" : "Idle"}</span>
               <span className="lh-muted">{live ? mm : step ?? ""}</span>
@@ -148,7 +148,7 @@ export function SimulatorClient() {
         </section>
 
         <section className="lh-card" style={{ padding: 0, display: "flex", flexDirection: "column", minHeight: 560 }} aria-label="Transcript">
-          <div style={{ padding: "14px 18px", borderBottom: "1px solid #2A1238", display: "flex", justifyContent: "space-between" }}>
+          <div style={{ padding: "14px 18px", borderBottom: "1px solid #261150", display: "flex", justifyContent: "space-between" }}>
             <b>What the caller hears</b>
             {lines.length > 0 && <button type="button" className="lh-btn lh-btn-ghost lh-btn-sm" onClick={() => setLines([])} disabled={live}>Clear</button>}
           </div>
@@ -158,7 +158,7 @@ export function SimulatorClient() {
               l.who === "note" ? (
                 <div key={i} className="lh-muted" style={{ textAlign: "center", fontSize: 12, fontWeight: 700, textTransform: "uppercase", letterSpacing: ".1em" }}>{l.text}</div>
               ) : (
-                <div key={i} className="lh-rise" style={{ alignSelf: l.who === "ivr" ? "flex-start" : "flex-end", maxWidth: "78%", padding: "10px 14px", borderRadius: 16, fontSize: 14, lineHeight: 1.45, background: l.who === "ivr" ? "#24103A" : "linear-gradient(135deg,#FF2E88,#FF8A3D)", color: "#FFF4EA", borderBottomLeftRadius: l.who === "ivr" ? 4 : 16, borderBottomRightRadius: l.who === "ivr" ? 16 : 4 }}>
+                <div key={i} className="lh-rise" style={{ alignSelf: l.who === "ivr" ? "flex-start" : "flex-end", maxWidth: "78%", padding: "10px 14px", borderRadius: 16, fontSize: 14, lineHeight: 1.45, background: l.who === "ivr" ? "#200E48" : "linear-gradient(135deg,#FF4D1F,#FF9A1F)", color: "#FBF8FF", borderBottomLeftRadius: l.who === "ivr" ? 4 : 16, borderBottomRightRadius: l.who === "ivr" ? 16 : 4 }}>
                   {l.text}
                 </div>
               ),

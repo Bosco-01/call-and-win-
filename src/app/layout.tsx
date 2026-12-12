@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   description: "Dial, pick your lucky numbers on the keypad and win cash up to ₦100,000, airtime or data. No app, no data, any network. 18+.",
 };
 
-export const viewport: Viewport = { themeColor: "#160a24", width: "device-width", initialScale: 1 };
+export const viewport: Viewport = { themeColor: "#110726", width: "device-width", initialScale: 1 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

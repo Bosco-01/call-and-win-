@@ -110,7 +110,7 @@ export function PrizesClient({ rows, canAct, sandbox }: { rows: PrizeRow[]; canA
             </thead>
             <tbody>
               {list.map((r) => (
-                <tr key={r.id} onClick={() => setSel(r.id)} style={{ cursor: "pointer", background: r.id === sel ? "#2A1238" : undefined }}>
+                <tr key={r.id} onClick={() => setSel(r.id)} style={{ cursor: "pointer", background: r.id === sel ? "#261150" : undefined }}>
                   <td style={{ fontWeight: 700 }}><button type="button" onClick={() => setSel(r.id)} style={{ background: "none", border: 0, color: "inherit", font: "inherit", fontWeight: 700, padding: 0 }}>{r.ref}</button></td>
                   <td>{r.phone}</td>
                   <td className="lh-d" style={{ fontWeight: 800 }}>{prizeLabel(r)}</td>
@@ -140,10 +140,10 @@ export function PrizesClient({ rows, canAct, sandbox }: { rows: PrizeRow[]; canA
               <div style={{ display: "flex", justifyContent: "space-between" }}><span className="lh-muted">Won on</span><b>{p.game}</b></div>
               {p.account && <div style={{ display: "flex", justifyContent: "space-between" }}><span className="lh-muted">Account</span><b>{p.account}</b></div>}
               {p.accountName && <div style={{ display: "flex", justifyContent: "space-between" }}><span className="lh-muted">Name check</span><b style={{ color: "#5EE6A8" }}>{p.accountName} ✓</b></div>}
-              {["UNCLAIMED", "FAILED"].includes(p.status) && <div style={{ display: "flex", justifyContent: "space-between" }}><span className="lh-muted">Expires</span><b style={{ color: "#FFD166" }}>in {left(p.expiresAt)}</b></div>}
+              {["UNCLAIMED", "FAILED"].includes(p.status) && <div style={{ display: "flex", justifyContent: "space-between" }}><span className="lh-muted">Expires</span><b style={{ color: "#FFC21A" }}>in {left(p.expiresAt)}</b></div>}
               {p.claimedVia && <div style={{ display: "flex", justifyContent: "space-between" }}><span className="lh-muted">Claimed via</span><b>{p.claimedVia.toLowerCase()}</b></div>}
             </div>
-            <div style={{ borderTop: "1px solid #2A1238", paddingTop: 12, display: "flex", flexDirection: "column", gap: 10, fontSize: 12 }}>
+            <div style={{ borderTop: "1px solid #261150", paddingTop: 12, display: "flex", flexDirection: "column", gap: 10, fontSize: 12 }}>
               <div style={{ display: "flex", gap: 10 }}><span style={{ width: 8, height: 8, borderRadius: "50%", background: "#5EE6A8", marginTop: 4, flex: "0 0 auto" }} /><span><b>{time(p.wonAt)}</b> · Won</span></div>
               {p.timeline.map((t, i) => (
                 <div key={i} style={{ display: "flex", gap: 10 }}>
@@ -151,7 +151,7 @@ export function PrizesClient({ rows, canAct, sandbox }: { rows: PrizeRow[]; canA
                   <span><b>{time(t.at)}</b> · {t.kind} {t.ok ? "succeeded" : `failed — ${t.error ?? "error"}`}</span>
                 </div>
               ))}
-              {p.nextRetryAt && <div style={{ display: "flex", gap: 10 }}><span style={{ width: 8, height: 8, borderRadius: "50%", background: "#FFD166", marginTop: 4, flex: "0 0 auto" }} /><span><b>{time(p.nextRetryAt)}</b> · Auto-retry {p.attempts + 1} of 5</span></div>}
+              {p.nextRetryAt && <div style={{ display: "flex", gap: 10 }}><span style={{ width: 8, height: 8, borderRadius: "50%", background: "#FFC21A", marginTop: 4, flex: "0 0 auto" }} /><span><b>{time(p.nextRetryAt)}</b> · Auto-retry {p.attempts + 1} of 5</span></div>}
             </div>
             {canAct && p.status === "FAILED" && (
               <button className="lh-btn lh-btn-block" type="button" disabled={busy} onClick={() => act("retry")}>{busy ? "Working…" : "Retry payout now"}</button>

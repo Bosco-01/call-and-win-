@@ -5,7 +5,7 @@ import { Icon, Logo, PHONE_PATH } from "./stage";
 export function SiteNav({ home = true }: { home?: boolean }) {
   return (
     <nav className="w-nav" aria-label="Main">
-      <Link href="/" aria-label="Call and Win home"><Logo size={21} /></Link>
+      <Link href="/" aria-label="Call and Win home"><Logo size={25} /></Link>
       {home ? (
         <div className="w-links">
           <a href="#how">How to play</a>
@@ -21,7 +21,7 @@ export function SiteNav({ home = true }: { home?: boolean }) {
           <Link href="/#support">Support</Link>
         </div>
       )}
-      <Link href="/claim" className="lh-btn lh-btn-ghost lh-btn-sm" style={{ borderColor: "#FF2E88", color: "#FFB3D3" }}>Claim a prize</Link>
+      <Link href="/claim" className="lh-btn lh-btn-ghost lh-btn-sm" style={{ borderColor: "#FF4D1F", color: "#FFBFA3" }}>Claim a prize</Link>
     </nav>
   );
 }
@@ -39,10 +39,10 @@ export function CallButton({ big = true }: { big?: boolean }) {
 export function SiteFooter({ rate }: { rate: string }) {
   const s = siteInfo();
   return (
-    <footer style={{ borderTop: "1px solid #2A1238", padding: "28px 0 36px" }}>
-      <div className="wrap" style={{ display: "flex", justifyContent: "space-between", gap: 20, flexWrap: "wrap", fontSize: 13, color: "#BFA6CF" }}>
+    <footer style={{ borderTop: "1px solid #261150", padding: "28px 0 36px" }}>
+      <div className="wrap" style={{ display: "flex", justifyContent: "space-between", gap: 20, flexWrap: "wrap", fontSize: 13, color: "#B5A8D9" }}>
         <div style={{ display: "flex", flexDirection: "column", gap: 6, maxWidth: 640 }}>
-          <Logo size={16} />
+          <Logo size={16} tagline />
           <span>
             Operated by {s.operator}
             {s.licence ? ` · Licence ${s.licence}` : ""} · 18+ only. Calls cost {rate}. Play for fun — set your own limits.

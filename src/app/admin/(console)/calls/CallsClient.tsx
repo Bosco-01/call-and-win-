@@ -101,7 +101,7 @@ export function CallsClient({ calls, flags, blocked, canBlock, sim }: { calls: C
             </thead>
             <tbody>
               {list.map((c) => (
-                <tr key={c.id} onClick={() => setSel(c.id)} style={{ cursor: "pointer", background: c.id === sel ? "#2A1238" : undefined }}>
+                <tr key={c.id} onClick={() => setSel(c.id)} style={{ cursor: "pointer", background: c.id === sel ? "#261150" : undefined }}>
                   <td style={{ fontWeight: 700 }}><button type="button" onClick={() => setSel(c.id)} style={{ background: "none", border: 0, color: "inherit", font: "inherit", padding: 0 }}>{c.phone}</button></td>
                   <td>{c.network}</td>
                   <td>{time(c.startedAt)}</td>
@@ -127,7 +127,7 @@ export function CallsClient({ calls, flags, blocked, canBlock, sim }: { calls: C
               <div className="lh-muted" style={{ fontSize: 12 }}>{time(call.startedAt)} · {dur(call.durationSec)} · {call.plays} plays</div>
               <div style={{ display: "flex", flexDirection: "column", gap: 6, maxHeight: 380, overflowY: "auto", fontSize: 13 }}>
                 {call.transcript.map((l, i) => (
-                  <div key={i} style={{ alignSelf: l.who === "ivr" ? "flex-start" : "flex-end", maxWidth: "88%", padding: "7px 11px", borderRadius: 12, background: l.who === "ivr" ? "#24103A" : "#FF2E88", lineHeight: 1.4 }}>{l.text}</div>
+                  <div key={i} style={{ alignSelf: l.who === "ivr" ? "flex-start" : "flex-end", maxWidth: "88%", padding: "7px 11px", borderRadius: 12, background: l.who === "ivr" ? "#200E48" : "#FF4D1F", lineHeight: 1.4 }}>{l.text}</div>
                 ))}
                 {!call.transcript.length && <span className="lh-muted">Nothing recorded.</span>}
               </div>
@@ -157,7 +157,7 @@ export function CallsClient({ calls, flags, blocked, canBlock, sim }: { calls: C
             )}
             <div style={{ display: "flex", flexDirection: "column", gap: 8, maxHeight: 320, overflowY: "auto" }}>
               {blocked.map((b) => (
-                <div key={b.raw} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8, fontSize: 13, borderTop: "1px solid #2A1238", paddingTop: 8 }}>
+                <div key={b.raw} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8, fontSize: 13, borderTop: "1px solid #261150", paddingTop: 8 }}>
                   <div>
                     <b>{b.phone}</b>
                     <div className="lh-muted" style={{ fontSize: 12 }}>{b.reason ?? "Manual"}{b.at ? ` · ${time(b.at)}` : ""}</div>

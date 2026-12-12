@@ -134,8 +134,8 @@ export function SettingsClient({ initial, defaultPrompts, canEdit }: { initial: 
               <Card key={g} title={`Pick ${g}`} hint={`Chance of a win: ${g} in 100 per play.`}>
                 <Toggle label={c.enabled ? "On the menu" : "Hidden from the menu"} on={c.enabled} onChange={(v) => upd({ enabled: v })} disabled={off} />
                 <div style={{ display: "flex", height: 12, borderRadius: 999, overflow: "hidden", gap: 2 }} aria-hidden>
-                  <span style={{ flex: c.mix.cash, background: "#FF2E88" }} />
-                  <span style={{ flex: c.mix.airtime, background: "#FFD166" }} />
+                  <span style={{ flex: c.mix.cash, background: "#FF4D1F" }} />
+                  <span style={{ flex: c.mix.airtime, background: "#FFC21A" }} />
                   <span style={{ flex: c.mix.data, background: "#5EE6A8" }} />
                 </div>
                 <div style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: 10 }}>
@@ -292,7 +292,7 @@ export function SettingsClient({ initial, defaultPrompts, canEdit }: { initial: 
                         onChange={(e) => set("prompts", { ...s.prompts, [k]: e.target.value })} />
                       <div style={{ display: "flex", gap: 10, fontSize: 12 }}>
                         {missing.length > 0 && <span style={{ color: "#FF9B9B" }}>Missing {missing.join(", ")}</span>}
-                        {changed && !off && <button type="button" onClick={() => set("prompts", { ...s.prompts, [k]: defaultPrompts[k] })} style={{ background: "none", border: 0, color: "#FFD166", padding: 0, fontWeight: 700 }}>Reset to default</button>}
+                        {changed && !off && <button type="button" onClick={() => set("prompts", { ...s.prompts, [k]: defaultPrompts[k] })} style={{ background: "none", border: 0, color: "#FFC21A", padding: 0, fontWeight: 700 }}>Reset to default</button>}
                       </div>
                     </div>
                   </div>

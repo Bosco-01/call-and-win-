@@ -72,20 +72,20 @@ export function VerifyDraw({ nextHash, nextMinute, defaultMinute }: { nextHash: 
       {res && res.draw.revealed && (
         <div className="lh-card lh-rise" role="status" style={{ padding: 20, display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(220px,1fr))", gap: 16, borderColor: res.browserMatch ? "rgba(94,230,168,.45)" : "rgba(255,107,107,.6)" }}>
           <div>
-            <div className="lh-eyebrow" style={{ color: "#BFA6CF" }}>Winning number · {t(res.draw.minute)}</div>
-            <div className="lh-d" style={{ fontSize: 44, fontWeight: 900, color: "#FFD166" }}>{res.draw.number}</div>
+            <div className="lh-eyebrow" style={{ color: "#B5A8D9" }}>Winning number · {t(res.draw.minute)}</div>
+            <div className="lh-d" style={{ fontSize: 44, fontWeight: 900, color: "#FFC21A" }}>{res.draw.number}</div>
             <div className="lh-muted" style={{ fontSize: 12 }}>{res.plays.toLocaleString("en-NG")} plays · {res.winners.toLocaleString("en-NG")} winners</div>
           </div>
           <div style={{ minWidth: 0 }}>
-            <div className="lh-eyebrow" style={{ color: "#BFA6CF" }}>Fingerprint (published before {t(res.draw.minute)})</div>
+            <div className="lh-eyebrow" style={{ color: "#B5A8D9" }}>Fingerprint (published before {t(res.draw.minute)})</div>
             <div className="mono" style={{ fontSize: 13, wordBreak: "break-all", marginTop: 6 }}>{res.draw.hash}</div>
           </div>
           <div style={{ minWidth: 0 }}>
-            <div className="lh-eyebrow" style={{ color: "#BFA6CF" }}>Secret (published after)</div>
+            <div className="lh-eyebrow" style={{ color: "#B5A8D9" }}>Secret (published after)</div>
             <div className="mono" style={{ fontSize: 13, wordBreak: "break-all", marginTop: 6 }}>{res.draw.number}:{res.draw.secret}</div>
           </div>
           <div style={{ display: "flex", alignItems: "center", gap: 10, fontWeight: 800, color: res.browserMatch ? "#5EE6A8" : "#FF8A8A" }}>
-            <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill={res.browserMatch ? "#5EE6A8" : "#FF6B6B"} /><path d={res.browserMatch ? "m7 12.5 3.2 3.2L17 9" : "M8 8l8 8M16 8l-8 8"} fill="none" stroke="#160A24" strokeWidth="2.6" strokeLinecap="round" /></svg>
+            <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill={res.browserMatch ? "#5EE6A8" : "#FF6B6B"} /><path d={res.browserMatch ? "m7 12.5 3.2 3.2L17 9" : "M8 8l8 8M16 8l-8 8"} fill="none" stroke="#110726" strokeWidth="2.6" strokeLinecap="round" /></svg>
             {res.browserMatch ? "Matches — checked in your browser" : "Doesn't match"}
           </div>
         </div>

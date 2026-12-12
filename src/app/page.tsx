@@ -33,21 +33,21 @@ export default async function Home() {
   const ticker = winners.length >= 4
     ? winners.map((w) => (
         <span key={w.id}>
-          {maskPhone(w.phone)} {w.source === "LUCKY" ? <>was the <b style={{ color: "#FF2E88" }}>{ord(w.luckyMilestone ?? 0)} caller</b></> : <>won <b style={{ color: "#FFD166" }}>{w.type === "DATA" ? w.dataBundle?.split(" · ")[0] ?? "data" : `${naira(w.amountKobo)}${w.type === "AIRTIME" ? " airtime" : ""}`}</b></>}
+          {maskPhone(w.phone)} {w.source === "LUCKY" ? <>was the <b style={{ color: "#FF4D1F" }}>{ord(w.luckyMilestone ?? 0)} caller</b></> : <>won <b style={{ color: "#FFC21A" }}>{w.type === "DATA" ? w.dataBundle?.split(" · ")[0] ?? "data" : `${naira(w.amountKobo)}${w.type === "AIRTIME" ? " airtime" : ""}`}</b></>}
         </span>
       ))
     : [
-        <span key="a">A new draw <b style={{ color: "#FFD166" }}>every 60 seconds</b></span>,
-        <span key="b">Cash up to <b style={{ color: "#FFD166" }}>₦100,000</b></span>,
-        <span key="c">Airtime &amp; data <b style={{ color: "#FFD166" }}>straight to your line</b></span>,
-        <span key="d">The {msText} callers win <b style={{ color: "#FF2E88" }}>bonus airtime</b></span>,
-        <span key="e">Works on <b style={{ color: "#FFD166" }}>any phone, any network</b></span>,
+        <span key="a">A new draw <b style={{ color: "#FFC21A" }}>every 60 seconds</b></span>,
+        <span key="b">Cash up to <b style={{ color: "#FFC21A" }}>₦100,000</b></span>,
+        <span key="c">Airtime &amp; data <b style={{ color: "#FFC21A" }}>straight to your line</b></span>,
+        <span key="d">The {msText} callers win <b style={{ color: "#FF4D1F" }}>bonus airtime</b></span>,
+        <span key="e">Works on <b style={{ color: "#FFC21A" }}>any phone, any network</b></span>,
       ];
   const enabled = (["3", "4", "5"] as const).filter((g) => s.games[g].enabled);
   const GAME = {
-    "3": { color: "#FF2E88", chip: "mag", title: "Biggest prizes", body: `3 numbers · 3 in 100 chance each draw · mostly cash, up to ${naira(Math.round(s.pool.maxCashKobo * s.games["3"].cashScale))}.` },
-    "4": { color: "#FF8A1F", chip: "", title: "Balanced", body: "4 numbers · 4 in 100 chance · cash, airtime and data." },
-    "5": { color: "#FFD166", chip: "gold", title: "Most chances", body: "5 numbers · 5 in 100 chance · mostly airtime and data." },
+    "3": { color: "#FF4D1F", chip: "mag", title: "Biggest prizes", body: `3 numbers · 3 in 100 chance each draw · mostly cash, up to ${naira(Math.round(s.pool.maxCashKobo * s.games["3"].cashScale))}.` },
+    "4": { color: "#FF8F00", chip: "", title: "Balanced", body: "4 numbers · 4 in 100 chance · cash, airtime and data." },
+    "5": { color: "#FFC21A", chip: "gold", title: "Most chances", body: "5 numbers · 5 in 100 chance · mostly airtime and data." },
   };
 
   return (
@@ -60,21 +60,21 @@ export default async function Home() {
             <div style={{ display: "flex", flexDirection: "column", gap: 22 }} className="lh-rise">
               <div className="lh-eyebrow">On air · 24/7 · any network</div>
               <h1 className="lh-d w-h1">Every call<br />could be<br /><span className="lh-grad">the one.</span></h1>
-              <p style={{ fontSize: 18, lineHeight: 1.6, color: "#DCCBE6", maxWidth: 520 }}>
+              <p style={{ fontSize: 18, lineHeight: 1.6, color: "#DCD3F2", maxWidth: 520 }}>
                 Dial, pick your lucky numbers on the keypad and hear your result before you hang up. Cash up to ₦100,000, airtime and data — no app, no data, no sign-up.
               </p>
               <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
                 <CallButton />
                 <a href="#how" className="lh-btn lh-btn-ghost" style={{ minHeight: 58 }}>How it works</a>
               </div>
-              <div style={{ fontSize: 13, color: "#BFA6CF" }}>Calls cost {rate} on every network · 18+ only · play responsibly</div>
+              <div style={{ fontSize: 13, color: "#B5A8D9" }}>Calls cost {rate} on every network · 18+ only · play responsibly</div>
             </div>
             <div style={{ display: "flex", flexDirection: "column", gap: 18, alignItems: "center" }}>
-              <div className="lh-tilt" style={{ width: "100%", maxWidth: 400, borderRadius: 28, padding: 20, background: "#1F0D33", border: "1px solid #5A2D3A", display: "flex", flexDirection: "column", gap: 14, boxShadow: "0 40px 80px -40px rgba(255,46,136,.6)" }}>
+              <div className="lh-tilt" style={{ width: "100%", maxWidth: 400, borderRadius: 28, padding: 20, background: "#1A0B3A", border: "1px solid #3B2366", display: "flex", flexDirection: "column", gap: 14, boxShadow: "0 40px 80px -40px rgba(255, 77, 31,.6)" }}>
                 <Bulbs />
                 <div className="lh-eyebrow" style={{ textAlign: "center" }}>Today&apos;s caller</div>
                 <FlipCounter to={Math.min(999, Math.max(count, 3))} />
-                <div style={{ textAlign: "center", fontSize: 13, color: "#DCCBE6" }}>The {msText} callers every day win bonus airtime.</div>
+                <div style={{ textAlign: "center", fontSize: 13, color: "#DCD3F2" }}>The {msText} callers every day win bonus airtime.</div>
                 <Bulbs />
               </div>
             </div>
@@ -82,8 +82,8 @@ export default async function Home() {
         </div>
       </section>
 
-      <div style={{ borderTop: "1px solid #2A1238", borderBottom: "1px solid #2A1238", background: "#1A0C2B", padding: "14px 0", overflow: "hidden" }} aria-label={winners.length >= 4 ? "Recent winners" : "Highlights"}>
-        <div className="lh-ticker" style={{ fontSize: 14, color: "#DCCBE6" }}>
+      <div style={{ borderTop: "1px solid #261150", borderBottom: "1px solid #261150", background: "#160834", padding: "14px 0", overflow: "hidden" }} aria-label={winners.length >= 4 ? "Recent winners" : "Highlights"}>
+        <div className="lh-ticker" style={{ fontSize: 14, color: "#DCD3F2" }}>
           {ticker}
           <span aria-hidden="true" style={{ display: "contents" }}>{ticker}</span>
         </div>
@@ -94,10 +94,10 @@ export default async function Home() {
           <div><div className="lh-eyebrow">How to play</div><h2 className="lh-d w-h2" style={{ marginTop: 10 }}>Four steps. One call.</h2></div>
           <div className="g4">
             {[
-              ["#FF2E88", "Dial the number", `Call ${info.dial} from any phone — even a basic one — on any network.`],
+              ["#FF4D1F", "Dial the number", `Call ${info.dial} from any phone — even a basic one — on any network.`],
               ["#FF5A5A", "Choose a game", "Press 1 for Pick 3, 2 for Pick 4 or 3 for Pick 5."],
-              ["#FF8A1F", "Enter your numbers", "From 1 to 100, no repeats. Press # after each one."],
-              ["#FFD166", "Hear it & claim it", "Win and you're paid on the same call — cash to your bank, airtime and data to your line."],
+              ["#FF8F00", "Enter your numbers", "From 1 to 100, no repeats. Press # after each one."],
+              ["#FFC21A", "Hear it & claim it", "Win and you're paid on the same call — cash to your bank, airtime and data to your line."],
             ].map(([c, t, b], i) => (
               <div key={t} className="lh-card" style={{ padding: 22, display: "flex", flexDirection: "column", gap: 10 }}>
                 <div className="lh-d" style={{ fontSize: 40, fontWeight: 900, color: c }}>{i + 1}</div>
@@ -112,7 +112,7 @@ export default async function Home() {
           <div><div className="lh-eyebrow">Games &amp; prizes</div><h2 className="lh-d w-h2" style={{ marginTop: 10 }}>Pick your game. <span className="lh-grad">Pick your luck.</span></h2></div>
           <div className="g3">
             {enabled.map((g, i) => (
-              <div key={g} className="lh-card" style={{ padding: 24, display: "flex", flexDirection: "column", gap: 12, ...(i === 0 ? { borderColor: "#FF2E88", boxShadow: "0 30px 60px -36px rgba(255,46,136,.7)" } : {}) }}>
+              <div key={g} className="lh-card" style={{ padding: 24, display: "flex", flexDirection: "column", gap: 12, ...(i === 0 ? { borderColor: "#FF4D1F", boxShadow: "0 30px 60px -36px rgba(255, 77, 31,.7)" } : {}) }}>
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
                   <span className="lh-d" style={{ fontSize: 30, fontWeight: 900, color: GAME[g].color }}>Pick {g}</span>
                   <span className={`lh-chip ${GAME[g].chip}`}>Press {Number(g) - 2}</span>
@@ -123,10 +123,10 @@ export default async function Home() {
             ))}
           </div>
           {ms.length > 0 && (
-            <div className="lh-card" style={{ padding: "22px 24px", display: "flex", gap: 24, alignItems: "center", flexWrap: "wrap", background: "linear-gradient(90deg,#3A1450,#22103A)", borderColor: "#5A2D3A" }}>
+            <div className="lh-card" style={{ padding: "22px 24px", display: "flex", gap: 24, alignItems: "center", flexWrap: "wrap", background: "linear-gradient(90deg,#33176B,#1D0C42)", borderColor: "#3B2366" }}>
               <div className="lh-d" style={{ fontSize: 22, fontWeight: 900 }}>Lucky callers</div>
               <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>{ms.map((m) => <span key={m} className="lh-chip gold">{ord(m)}</span>)}</div>
-              <div style={{ fontSize: 14, color: "#DCCBE6", flex: 1, minWidth: 240 }}>The {msText} caller each day gets bonus airtime straight to their line — and still plays as normal.</div>
+              <div style={{ fontSize: 14, color: "#DCD3F2", flex: 1, minWidth: 240 }}>The {msText} caller each day gets bonus airtime straight to their line — and still plays as normal.</div>
             </div>
           )}
         </section>
@@ -136,13 +136,13 @@ export default async function Home() {
             <div className="lh-card" style={{ padding: "clamp(22px,3vw,36px)", display: "flex", flexDirection: "column", gap: 14 }}>
               <div className="lh-eyebrow">Call dropped?</div>
               <h2 className="lh-d w-h2">Your prize waits <span className="lh-grad">{s.claimWindowHours} hours.</span></h2>
-              <p style={{ color: "#DCCBE6", lineHeight: 1.6 }}>Ran out of airtime or lost signal before you finished claiming? Call back and we&apos;ll pick up where you left off — or claim right here with a code sent to your phone.</p>
+              <p style={{ color: "#DCD3F2", lineHeight: 1.6 }}>Ran out of airtime or lost signal before you finished claiming? Call back and we&apos;ll pick up where you left off — or claim right here with a code sent to your phone.</p>
               <Link href="/claim" className="lh-btn lh-btn-glow" style={{ alignSelf: "flex-start" }}>Claim a prize online</Link>
             </div>
             <div className="lh-card" style={{ padding: "clamp(22px,3vw,36px)", display: "flex", flexDirection: "column", gap: 14 }}>
               <div className="lh-eyebrow">Fair by design</div>
               <h2 className="lh-d w-h2">A sealed draw every 60 seconds.</h2>
-              <p style={{ color: "#DCCBE6", lineHeight: 1.6 }}>Each minute&apos;s winning number is locked in before the minute starts and published after it ends. Anyone can check that no draw was ever changed.</p>
+              <p style={{ color: "#DCD3F2", lineHeight: 1.6 }}>Each minute&apos;s winning number is locked in before the minute starts and published after it ends. Anyone can check that no draw was ever changed.</p>
               <Link href="/fairness" className="lh-btn lh-btn-ghost" style={{ alignSelf: "flex-start" }}>Check any draw</Link>
             </div>
           </div>
@@ -153,7 +153,7 @@ export default async function Home() {
             <div>
               <div className="lh-eyebrow">FAQ</div>
               <h2 className="lh-d w-h2" style={{ marginTop: 10 }}>Good to know</h2>
-              <p style={{ color: "#DCCBE6", marginTop: 12, lineHeight: 1.6 }}>Still stuck? Our support team answers every message.</p>
+              <p style={{ color: "#DCD3F2", marginTop: 12, lineHeight: 1.6 }}>Still stuck? Our support team answers every message.</p>
             </div>
             <div className="faq">
               <details open><summary>How much does a call cost?</summary><p>{rate[0].toUpperCase() + rate.slice(1)} on every network, charged like any call from the moment it connects. A typical game takes about a minute.</p></details>
@@ -190,15 +190,15 @@ export default async function Home() {
 function Socials({ links }: { links: { tiktok: string; instagram: string; facebook: string } }) {
   const items = [
     { href: links.tiktok, label: "TikTok", svg: <><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5" /><path d="M14 3c.5 2.5 2.3 4 5 4" /></> },
-    { href: links.instagram, label: "Instagram", svg: <><rect x="3.5" y="3.5" width="17" height="17" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.2" cy="6.8" r=".8" fill="#FFF4EA" /></> },
+    { href: links.instagram, label: "Instagram", svg: <><rect x="3.5" y="3.5" width="17" height="17" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.2" cy="6.8" r=".8" fill="#FBF8FF" /></> },
     { href: links.facebook, label: "Facebook", svg: <path d="M14.5 21v-8h2.7l.4-3.2h-3.1V7.9c0-.9.3-1.6 1.6-1.6h1.7V3.5c-.3 0-1.3-.1-2.5-.1-2.5 0-4.1 1.5-4.1 4.2v2.3H8.5V13h2.7v8" /> },
   ].filter((i) => i.href);
   if (!items.length) return null;
   return (
     <div style={{ display: "flex", gap: 10 }}>
       {items.map((i) => (
-        <a key={i.label} href={i.href} target="_blank" rel="noopener noreferrer" aria-label={i.label} style={{ width: 48, height: 48, borderRadius: 14, background: "#1F0D33", border: "1px solid #4A2A60", display: "grid", placeItems: "center" }}>
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFF4EA" strokeWidth="2" strokeLinecap="round" aria-hidden="true">{i.svg}</svg>
+        <a key={i.label} href={i.href} target="_blank" rel="noopener noreferrer" aria-label={i.label} style={{ width: 48, height: 48, borderRadius: 14, background: "#1A0B3A", border: "1px solid #3F2478", display: "grid", placeItems: "center" }}>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FBF8FF" strokeWidth="2" strokeLinecap="round" aria-hidden="true">{i.svg}</svg>
         </a>
       ))}
     </div>

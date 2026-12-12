@@ -1,10 +1,12 @@
 /** Shared Lucky Hour stage pieces (from the canvas). Server-safe — pure markup + CSS animation. */
 
-export function Logo({ size = 20 }: { size?: number }) {
+/** The Call & Win lockup (public/brand). `size` is the old text size; the image is ~2.2x that tall. Dark-background version — the whole app is dark. */
+export function Logo({ size = 20, tagline = false }: { size?: number; tagline?: boolean }) {
+  const h = Math.round(size * (tagline ? 2.9 : 2.2));
+  const [w0, h0] = tagline ? [1100, 491] : [1100, 415];
   return (
-    <span className="lh-d" style={{ fontSize: size, fontWeight: 900 }}>
-      Call <span className="lh-amp">&amp;</span> Win
-    </span>
+    // eslint-disable-next-line @next/next/no-img-element
+    <img src={tagline ? "/brand/logo-full-dark.png" : "/brand/logo-dark.png"} alt="Call & Win" width={Math.round((h * w0) / h0)} height={h} style={{ display: "block", height: h, width: "auto" }} />
   );
 }
 
@@ -28,7 +30,7 @@ export function FlipCounter({ to, size = 64 }: { to: number; size?: number }) {
           <span className="lh-flip">
             <span>
               {seq.map((s, i) => (
-                <span key={i} style={i === 3 ? { color: "#FFD166" } : undefined}>
+                <span key={i} style={i === 3 ? { color: "#FFC21A" } : undefined}>
                   {s[pos]}
                 </span>
               ))}
@@ -52,12 +54,12 @@ export function Spots() {
 
 export function Confetti() {
   const bits = [
-    ["#FFD166", "-120px", "-140px", "220deg"],
-    ["#FF2E88", "110px", "-150px", "-200deg"],
-    ["#FF8A1F", "-60px", "-190px", "160deg"],
-    ["#FFD166", "80px", "-200px", "300deg"],
-    ["#FFF4EA", "-150px", "-70px", "120deg"],
-    ["#FF2E88", "150px", "-80px", "-140deg"],
+    ["#FFC21A", "-120px", "-140px", "220deg"],
+    ["#FF4D1F", "110px", "-150px", "-200deg"],
+    ["#FF8F00", "-60px", "-190px", "160deg"],
+    ["#FFC21A", "80px", "-200px", "300deg"],
+    ["#FBF8FF", "-150px", "-70px", "120deg"],
+    ["#FF4D1F", "150px", "-80px", "-140deg"],
   ];
   return (
     <>

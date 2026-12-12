@@ -26,7 +26,7 @@ export function AdminNav({ name, role, failed, flags }: { name: string; role: st
     <aside className="lh-side">
       <Link href="/admin">
         <Logo size={18} />
-        <span style={{ fontSize: 10, color: "#BFA6CF", letterSpacing: ".14em", fontWeight: 800, display: "block", marginTop: 4 }}>ADMIN</span>
+        <span style={{ fontSize: 10, color: "#B5A8D9", letterSpacing: ".14em", fontWeight: 800, display: "block", marginTop: 4 }}>ADMIN</span>
       </Link>
       <nav className="lh-nav" aria-label="Admin">
         {NAV.map((n) => {
@@ -45,7 +45,7 @@ export function AdminNav({ name, role, failed, flags }: { name: string; role: st
         })}
       </nav>
       <div className="lh-card lh-hide-m" style={{ marginTop: "auto", padding: 14, display: "flex", alignItems: "center", gap: 10 }}>
-        <span style={{ width: 36, height: 36, borderRadius: "50%", background: "linear-gradient(135deg,#FF2E88,#FF8A1F)", display: "grid", placeItems: "center", fontWeight: 900, fontSize: 13 }}>
+        <span style={{ width: 36, height: 36, borderRadius: "50%", background: "linear-gradient(135deg,#FF4D1F,#FF8F00)", display: "grid", placeItems: "center", fontWeight: 900, fontSize: 13 }}>
           {name.split(" ").map((w) => w[0]).join("").slice(0, 2).toUpperCase()}
         </span>
         <div style={{ fontSize: 12, flex: 1, minWidth: 0 }}>
