@@ -5,11 +5,19 @@ import { getSettings, naira } from "./settings";
  * Public-facing details that come from the environment (not the admin), since they are
  * legal/brand facts rather than game tuning. Placeholders stay visible until set.
  */
+/** The Call & Win line. DIAL_NUMBER overrides it; the old "20 2020" placeholder from early setups is ignored. */
+const DIAL = "07001347777";
+
+/** 07001347777 → "0700 134 7777"; anything else is shown as given. */
+const showNumber = (n: string) => (/^0\d{10}$/.test(n) ? `${n.slice(0, 4)} ${n.slice(4, 7)} ${n.slice(7)}` : n);
+
 export function siteInfo() {
-  const dial = process.env.DIAL_NUMBER ?? "07001347777";
+  const env = process.env.DIAL_NUMBER?.trim();
+  const raw = env && env.replace(/\s/g, "") !== "202020" ? env : DIAL;
+  const digits = raw.replace(/[^\d+*#]/g, "");
   return {
-    dial,
-    tel: `tel:${dial.replace(/[^\d+*#]/g, "")}`,
+    dial: showNumber(digits),
+    tel: `tel:${digits}`,
     supportEmail: process.env.SUPPORT_EMAIL ?? "support@callandwin.ng",
     supportPhone: process.env.SUPPORT_PHONE ?? "",
     supportHours: process.env.SUPPORT_HOURS ?? "Every day, 8 AM – 10 PM",
